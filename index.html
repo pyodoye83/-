@@ -119,6 +119,8 @@
     font-weight: 400;
     line-height: 1.62;
     letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
   }
@@ -354,6 +356,23 @@
     padding: 42px 46px;
     filter: drop-shadow(0 18px 26px rgba(50, 40, 20, 0.10));
   }
+  .hero-media.framed {
+    background: var(--bg-warm);
+    display: grid;
+    place-items: center;
+    padding: 40px 48px;
+  }
+  .hero-media.framed img {
+    width: auto;
+    height: auto;
+    max-width: 66%;
+    max-height: 84%;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 9px;
+    box-shadow: 0 22px 44px rgba(70, 52, 24, 0.16);
+  }
   .hero-media .media-cap {
     position: absolute;
     left: 0; bottom: 0;
@@ -388,8 +407,7 @@
 
   .hero-arrow {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    bottom: 20px;
     z-index: 6;
     width: 46px; height: 46px;
     border-radius: 50%;
@@ -405,8 +423,8 @@
     transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
   .hero-arrow:hover { background: var(--bg); color: var(--navy); border-color: var(--brown); }
-  .hero-arrow.prev { left: 18px; }
-  .hero-arrow.next { right: 18px; }
+  .hero-arrow.prev { right: 84px; }
+  .hero-arrow.next { right: 24px; }
   .hero-dots {
     position: absolute;
     left: 0; right: 0; bottom: 22px;
@@ -434,10 +452,12 @@
     .hero-desc { font-size: 0.92rem; }
     .hero-media { height: 300px; min-height: 0; }
     .hero-media.contain img { padding: 24px; }
-    .hero-arrow { width: 38px; height: 38px; font-size: 1.05rem; top: auto; bottom: 14px; transform: none; }
-    .hero-arrow.prev { left: auto; right: 62px; }
+    .hero-media.framed { padding: 26px 22px; }
+    .hero-media.framed img { max-width: 52%; max-height: 92%; padding: 6px; }
+    .hero-arrow { width: 38px; height: 38px; font-size: 1.05rem; bottom: 14px; }
+    .hero-arrow.prev { right: 62px; }
     .hero-arrow.next { right: 16px; }
-    .hero-dots { bottom: 28px; justify-content: flex-start; padding-left: 22px; }
+    .hero-dots { bottom: 27px; justify-content: flex-start; padding-left: 22px; }
   }
 
   /* ── 검색 ─────────────────────────────────────── */
@@ -656,9 +676,11 @@
   /* ── 작품 그리드 ──────────────────────────────── */
   .works-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
-    gap: 34px 24px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 34px 22px;
   }
+  @media (max-width: 1180px) { .works-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; } }
   .work-card { cursor: pointer; }
   .work-thumb {
     position: relative;
@@ -693,8 +715,8 @@
     border-bottom: 1px solid var(--line-2);
   }
   .work-title {
-    margin: 14px 0 2px;
-    font-size: 0.95rem;
+    margin: 13px 0 2px;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--ink-3);
     white-space: nowrap;
@@ -785,7 +807,7 @@
     border: 1px solid var(--line);
     margin-top: 26px;
   }
-  .fact { background: var(--bg); padding: 18px 20px; }
+  .fact { background: var(--bg); padding: 18px 20px; min-height: 96px; }
   .fact dt {
     font-size: 0.7rem;
     font-weight: 700;
@@ -831,7 +853,7 @@
     color: var(--ink-3);
   }
   table.sched .sub { display: block; color: var(--muted); font-size: 0.77rem; }
-  table.sched td.now { color: var(--brown-deep); font-weight: 600; }
+  table.sched .now { display: block; margin-top: 3px; color: var(--brown-deep); font-weight: 600; font-size: 0.79rem; }
   .sched-source {
     margin: 0 0 30px;
     font-size: 0.72rem;
@@ -1394,7 +1416,7 @@
             <span>토요일 1부 10:00 · 2부 14:00</span>
           </div>
         </div>
-        <div class="hero-media contain">
+        <div class="hero-media framed">
           <img src="images/bozon_1.jpg" alt="2027년 국가유산수리기능자 보존처리공 수강생 모집" fetchpriority="high">
         </div>
       </article>
