@@ -41,7 +41,7 @@
     "addressCountry": "KR"
   },
   "areaServed": ["인천", "서울", "경기"],
-  "sameAs": ["https://www.instagram.com/korea_ccei/", "https://www.instagram.com/liane_ceramics/"],
+  "sameAs": ["https://blog.naver.com/potteryartschool", "https://www.instagram.com/korea_ccei/", "https://www.instagram.com/liane_ceramics/"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "수업 프로그램",
@@ -241,10 +241,27 @@
     background: var(--ink);
     color: var(--bg);
   }
+  /* 상단 채널 바로가기 (네이버 블로그) */
+  .hdr-blog {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 4px 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--cobalt);
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .hdr-blog:hover { border-bottom-color: var(--cobalt); }
+  .hdr-blog .ext { font-size: 0.7rem; color: var(--ochre); }
 
   @media (max-width: 680px) {
     .brand-sub { display: none; }
     nav.gnb { display: none; }
+    .hdr-blog { display: none; }
   }
 
   /* 모바일 하단 빠른 섹션 바 */
@@ -883,6 +900,20 @@
     color: var(--bg);
     border-color: var(--ink);
   }
+  .news-blog-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 10px;
+    padding-bottom: 1px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cobalt);
+    border-bottom: 1px solid color-mix(in srgb, var(--cobalt) 35%, transparent);
+    transition: border-color 0.2s;
+  }
+  .news-blog-link:hover { border-bottom-color: var(--cobalt); }
+  .news-blog-link .ext { font-size: 0.72rem; color: var(--ochre); }
   .posts-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1252,6 +1283,7 @@
       <a href="#visit">오시는 길</a>
     </nav>
 
+    <a class="hdr-blog" href="https://blog.naver.com/potteryartschool" target="_blank" rel="noopener" title="네이버 블로그에서 보기">네이버 블로그<span class="ext" aria-hidden="true">↗</span></a>
     <button class="btn-write-top" id="openWriteBtn" type="button">+ 글쓰기</button>
   </div>
   <div class="mobile-subnav">
@@ -1263,6 +1295,7 @@
       <a href="#news">소식·블로그</a>
       <a href="#about">교육원 소개</a>
       <a href="#visit">오시는 길</a>
+      <a href="https://blog.naver.com/potteryartschool" target="_blank" rel="noopener">네이버 블로그 ↗</a>
     </div>
   </div>
 </header>
@@ -1589,6 +1622,7 @@
         <div>
           <h2 class="section-title">JOURNAL · 소식 · 블로그</h2>
           <p class="section-sub">전시 소식과 작업 일지, 수업 안내를 모아 보고 직접 새 글을 작성할 수 있어요.</p>
+          <a class="news-blog-link" href="https://blog.naver.com/potteryartschool" target="_blank" rel="noopener">네이버 블로그에서 전체 글 보기 <span class="ext" aria-hidden="true">↗</span></a>
         </div>
         <div class="news-tabs" id="newsTabs">
           <button class="news-tab active" data-cat="전체" type="button">전체</button>
@@ -1657,8 +1691,8 @@
               청라더리브티아모 지식산업센터 건물 내 지하 주차장 이용 가능 (방문 전 사전 연락 권장)
             </li>
             <li>
-              <strong>이메일 · 인스타그램</strong>
-              pyodoye@naver.com · 수강 문의 <a href="https://www.instagram.com/korea_ccei/" target="_blank" rel="noopener" style="text-decoration:underline;">@korea_ccei</a> · 작품 판매 LianÉ <a href="https://www.instagram.com/liane_ceramics/" target="_blank" rel="noopener" style="text-decoration:underline;">@liane_ceramics</a>
+              <strong>이메일 · 인스타그램 · 블로그</strong>
+              pyodoye@naver.com · 수강 문의 <a href="https://www.instagram.com/korea_ccei/" target="_blank" rel="noopener" style="text-decoration:underline;">@korea_ccei</a> · 작품 판매 LianÉ <a href="https://www.instagram.com/liane_ceramics/" target="_blank" rel="noopener" style="text-decoration:underline;">@liane_ceramics</a> · 네이버 블로그 <a href="https://blog.naver.com/potteryartschool" target="_blank" rel="noopener" style="text-decoration:underline;">blog.naver.com/potteryartschool</a>
             </li>
             <li>
               <strong>기관 정보</strong>
@@ -1734,6 +1768,7 @@
         <h4>연락·채널</h4>
         <ul>
           <li><a href="https://www.instagram.com/korea_ccei/" target="_blank" rel="noopener">수강 문의 @korea_ccei</a></li>
+          <li><a href="https://blog.naver.com/potteryartschool" target="_blank" rel="noopener">네이버 블로그 (potteryartschool)</a></li>
           <li><a href="https://www.instagram.com/liane_ceramics/" target="_blank" rel="noopener">작품 판매 LianÉ (@liane_ceramics)</a></li>
           <li><a href="prompt:한국도자공예교육원 문의 메일 초안 써 줘">pyodoye@naver.com</a></li>
         </ul>
