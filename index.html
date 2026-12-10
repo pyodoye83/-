@@ -797,6 +797,14 @@
     letter-spacing: 0.08em;
     color: var(--brown-deep);
   }
+  .recruit-lead {
+    max-width: 64ch;
+    margin: 4px 0 26px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+  .recruit-lead b { color: var(--navy); }
   .post-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 4px; }
   .post-gallery figure { margin: 0; }
   .post-gallery img { width: 100%; display: block; border: 1px solid var(--line-2); }
@@ -1583,6 +1591,10 @@
         <a class="sec-more" href="#news">더보기 <span class="arrow">→</span></a>
       </div>
       <div class="notice-list">
+        <button class="notice-row" type="button" data-notice="4">
+          <span class="notice-title"><span class="new">NEW</span>2027 국가유산수리기능자 보존처리공 1월 대비반 수강생 모집</span>
+          <span class="notice-date">2026/12/11</span>
+        </button>
         <button class="notice-row" type="button" data-notice="0">
           <span class="notice-title"><span class="new">NEW</span>2027 보존처리공 시험 일정 확정 — 토요 대비반 1월 개강 안내</span>
           <span class="notice-date">2026/12/09</span>
@@ -1648,17 +1660,19 @@
         </div>
       </div>
 
+      <p class="recruit-lead">국가유산수리기능자 「보존처리공」 <b>2027년 1월 대비반</b> 수강생을 모집합니다. 필기 없이 실기 5시간과 구술 면접 30점 — 조사·세척·접합·복원·색맞춤·기록까지 실기 전 공정을 토요일마다 직접 익히고, 구술은 소리 내어 준비합니다. 정원 마감 시까지 접수합니다.</p>
+
       <div class="recruit-cards single" id="recruitCards">
         <div class="recruit-card" data-idx="0"><img src="images/bozon2027_card.png" alt="2027년 보존처리공 시험 대비반 모집 카드 — 원서접수 2027. 5. 10(월)~5. 14(금), 시험 6. 24(목)~7. 8(목) 대전, 합격자 발표 8. 18(수)" loading="lazy"></div>
-        <div class="recruit-card" data-idx="1"><img src="images/bozon_1.jpg" alt="깨진 토기의 결손부를 메우고 접합하는 보존처리 작업 장면" loading="lazy"></div>
+        <div class="recruit-card" data-idx="5"><img src="images/bozon_1.jpg" alt="깨진 토기의 결손부를 메우고 접합하는 보존처리 작업 장면" loading="lazy"></div>
       </div>
 
-      <p class="strip-label">모집 카드뉴스 1/4 – 4/4</p>
+      <p class="strip-label">모집 카드뉴스 1/4 – 4/4 · 카드를 누르면 크게 볼 수 있어요</p>
       <div class="recruit-cards strip" id="recruitNews">
-        <div class="recruit-card" data-idx="1"><img src="images/bozon_1.jpg" alt="1/4 2027년 국가유산수리기능자 보존처리공 수강생 모집" loading="lazy"></div>
-        <div class="recruit-card" data-idx="2"><img src="images/bozon_2.jpg" alt="2/4 20년 경력 도예전공자 직접 지도 · 자격 3종 보유" loading="lazy"></div>
-        <div class="recruit-card" data-idx="3"><img src="images/bozon_3.jpg" alt="3/4 수업 시간 · 교육 장소 · 문의 전화" loading="lazy"></div>
-        <div class="recruit-card" data-idx="4"><img src="images/bozon_4.jpg" alt="4/4 지금 바로 신청 · 수강 문의 010-4299-1850" loading="lazy"></div>
+        <div class="recruit-card" data-idx="1"><img src="images/bozon_cardnews_1.jpg" alt="1/4 보존처리공은 어떤 일을 할까요 — 사라져 가는 문화유산에 새로운 시간을 더하는 전문가, 파손된 유물의 상태 조사·오염물 제거와 세척·깨진 조각의 접합·결실 부위 복원" loading="lazy"></div>
+        <div class="recruit-card" data-idx="2"><img src="images/bozon_cardnews_2.jpg" alt="2/4 보존처리는 이렇게 진행됩니다 — 조사·세척·접합·복원·색맞춤·기록 6단계" loading="lazy"></div>
+        <div class="recruit-card" data-idx="3"><img src="images/bozon_cardnews_3.jpg" alt="3/4 무엇을 공부해야 할까요 — 관련 전공 및 학습 분야와 주요 학습 내용" loading="lazy"></div>
+        <div class="recruit-card" data-idx="4"><img src="images/bozon_cardnews_4.jpg" alt="4/4 보존처리공의 진로와 미래 — 국공립 박물관·미술관, 국가유산 관련 연구기관, 보존처리 전문업체 등 진출 가능한 분야" loading="lazy"></div>
       </div>
 
       <dl class="facts">
@@ -1671,7 +1685,8 @@
       </dl>
 
       <div class="action-row" style="margin-top:24px;">
-        <a class="btn btn-ghost" href="#news" data-postlink="n5">저널 글 「보존처리공 2027년 시험 일정 확정」 읽기</a>
+        <a class="btn btn-primary" href="#news" data-postlink="n6">저널 글 「보존처리공 1월 대비반 수강생 모집」 읽기</a>
+        <a class="btn btn-ghost" href="#news" data-postlink="n5">시험 일정 확정 안내</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/korea_ccei/" target="_blank" rel="noopener">인스타그램 @korea_ccei</a>
       </div>
 
@@ -2153,6 +2168,21 @@
 
   const DEFAULT_POSTS = [
     {
+      id: 'n6',
+      cat: '수업·공지',
+      date: '2026.12.11',
+      title: '2027 국가유산수리기능자 보존처리공 1월 대비반 수강생 모집',
+      imgs: ['images/bozon_cardnews_1.jpg'],
+      imgs2: [
+        { src: 'images/bozon_cardnews_1.jpg', cap: '1/4 · 보존처리공은 어떤 일을 할까요 — 사라져 가는 문화유산에 새로운 시간을 더하는 전문가' },
+        { src: 'images/bozon_cardnews_2.jpg', cap: '2/4 · 보존처리는 이렇게 진행됩니다 — 조사·세척·접합·복원·색맞춤·기록 6단계' },
+        { src: 'images/bozon_cardnews_3.jpg', cap: '3/4 · 무엇을 공부해야 할까요 — 관련 전공 및 학습 분야, 주요 학습 내용' },
+        { src: 'images/bozon_cardnews_4.jpg', cap: '4/4 · 보존처리공의 진로와 미래 — 진출 가능한 분야' }
+      ],
+      link: { label: '2027년 1월 대비반 모집 안내 · 수강 문의', href: '#recruit' },
+      body: `국가유산수리기능자 「보존처리공」 2027년 1월 대비반 수강생을 모집합니다.\n\n필기 없이 실기 5시간과 구술 면접 30점. 보존처리공 시험은 하루 실기로 갈립니다.\n\n시험 일정 — 2027년 제2회차\n· 원서접수 2027. 5. 10(월) ~ 5. 14(금) · 큐넷 접수\n· 시험 2027. 6. 24(목) ~ 7. 8(목) · 시행지역 대전\n· 합격자 발표 2027. 8. 18(수)\n· 2026년 합격률 37.08% (응시 391명 · 합격 145명)\n\n수업 안내\n· 개강 2027년 1월 · 매주 토요일\n· 시간 1부 10:00~13:00 / 2부 14:00~17:00\n· 내용 조사·세척·접합·복원·색맞춤·기록까지 실기 전 공정과 구술 대비\n· 지도 20년 경력 도예전공자 (도자공예기능사 · 컬러리스트산업기사 · 보존처리공 자격 보유)\n· 장소 인천광역시 서해구 중봉대로 490 청라더리브티아모 지식산업센터 664호\n\n정원 마감 시까지 접수합니다. 편하게 문의해 주세요.\n\n문의 010-4299-1850 · 인스타그램 @korea_ccei · www.pyodoye.com`
+    },
+    {
       id: 'n5',
       cat: '수업·공지',
       date: '2026.12.09',
@@ -2581,6 +2611,15 @@
       actions: [
         { label: '교재 관련 문의 메일', href: 'prompt:세토 소메쓰케 한국어 교재 PDF 다시 보내 줘', solid: true }
       ]
+    },
+    {
+      title: '2027 국가유산수리기능자 보존처리공 1월 대비반 수강생 모집',
+      date: '2026.12.11',
+      body: `국가유산수리기능자 「보존처리공」 2027년 1월 대비반 수강생을 모집합니다.\n\n필기 없이 실기 5시간과 구술 면접 30점. 보존처리공 시험은 하루 실기로 갈립니다.\n\n• 개강 — 2027년 1월 · 매주 토요일 1부 10:00~13:00 / 2부 14:00~17:00\n• 내용 — 조사·세척·접합·복원·색맞춤·기록까지 실기 전 공정과 구술 대비\n• 장소 — 인천광역시 서해구 중봉대로 490 청라더리브티아모 지식산업센터 664호\n\n2027년 시험은 원서접수 5. 10(월)~5. 14(금), 시험 6. 24(목)~7. 8(목) 대전, 합격자 발표 8. 18(수)입니다. 정원 마감 시까지 접수합니다.\n\n문의 010-4299-1850 · 인스타그램 @korea_ccei · www.pyodoye.com`,
+      actions: [
+        { label: '전화 문의 010-4299-1850', href: 'tel:010-4299-1850', solid: true },
+        { label: '모집 안내 자세히', href: '#recruit' }
+      ]
     }
   ];
 
@@ -2605,10 +2644,11 @@
   /* ── 보존처리공 카드뉴스 ──────────────────── */
   const recruitImages = [
     { src: 'images/bozon2027_card.png', title: '대표 · 2027년 보존처리공 시험 대비반 모집 (확정 일정)' },
-    { src: 'images/bozon_1.jpg', title: '1/4 · 2027년 국가유산수리기능자 보존처리공 수강생 모집' },
-    { src: 'images/bozon_2.jpg', title: '2/4 · 20년 경력 도예전공자 직접 지도 (자격 3종 보유)' },
-    { src: 'images/bozon_3.jpg', title: '3/4 · 토요일 1부(10:00–13:00) · 2부(14:00–17:00) 수강 안내' },
-    { src: 'images/bozon_4.jpg', title: '4/4 · 수강 문의 010-4299-1850' }
+    { src: 'images/bozon_cardnews_1.jpg', title: '1/4 · 보존처리공은 어떤 일을 할까요' },
+    { src: 'images/bozon_cardnews_2.jpg', title: '2/4 · 보존처리는 이렇게 진행됩니다 — 조사·세척·접합·복원·색맞춤·기록' },
+    { src: 'images/bozon_cardnews_3.jpg', title: '3/4 · 무엇을 공부해야 할까요 — 관련 전공과 주요 학습 내용' },
+    { src: 'images/bozon_cardnews_4.jpg', title: '4/4 · 보존처리공의 진로와 미래' },
+    { src: 'images/bozon_1.jpg', title: '작업 장면 · 깨진 토기의 결손부를 메우고 접합하는 보존처리' }
   ];
   document.querySelectorAll('#recruitCards, #recruitNews').forEach(box => box.addEventListener('click', e => {
     const item = e.target.closest('.recruit-card');
