@@ -1264,6 +1264,106 @@
     .floating-tools button { width: 38px; height: 33px; }
   }
 
+  /* ── 도자 체험 작품 갤러리 ─────────────────────── */
+  .exp-eyebrow {
+    margin: 0 0 9px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--brown-deep);
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .exp-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-thumb);
+    border: 1px solid var(--line-2);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .exp-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+  .exp-item:hover img { transform: scale(1.045); }
+  .exp-item:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .exp-item .exp-zoom {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .exp-item:hover .exp-zoom,
+  .exp-item:focus-visible .exp-zoom { opacity: 1; }
+  @media (hover: none) { .exp-item .exp-zoom { display: none; } }
+  .exp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .exp-bar p { margin: 0; font-size: 0.78rem; color: var(--light); letter-spacing: 0.01em; }
+  @media (max-width: 1024px) { .exp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .exp-bar { gap: 10px; }
+    .exp-bar .action-row { width: 100%; }
+    .exp-bar .btn { flex: 1 1 auto; }
+  }
+  .modal-sheet.exp-wide { max-width: 960px; }
+  .exp-modal-img {
+    width: 100%;
+    max-height: 64vh;
+    object-fit: contain;
+    background: var(--bg-thumb);
+    border: 1px solid var(--line-2);
+    margin: 0 auto 14px;
+  }
+  .exp-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .exp-arrow {
+    padding: 7px 13px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .exp-arrow:hover { color: var(--navy); border-color: var(--brown); }
+  .exp-count { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); letter-spacing: 0.04em; }
+  .exp-cap { margin: 14px 0 0; font-size: 0.88rem; line-height: 1.7; color: var(--ink-2); }
+  @media (max-width: 560px) {
+    .exp-modal-img { max-height: 52vh; }
+    .exp-arrow { padding: 7px 10px; font-size: 0.74rem; }
+  }
+
   /* ── 모달 ─────────────────────────────────────── */
   .modal-backdrop {
     position: fixed;
@@ -1388,6 +1488,7 @@
       <a href="#about">교육원 소개</a>
       <a href="#recruit">보존처리공</a>
       <a href="#programs">청화백자</a>
+      <a href="#experience">도자체험</a>
       <a href="#works">LianÉ</a>
       <a href="#archive">작품 아카이브</a>
       <a href="#videos">시연 영상</a>
@@ -1412,6 +1513,7 @@
     <div class="scroll">
       <a href="#recruit">보존처리공</a>
       <a href="#programs">청화백자</a>
+      <a href="#experience">도자체험</a>
       <a href="#works">LianÉ</a>
       <a href="#archive">작품 아카이브</a>
       <a href="#videos">시연 영상</a>
@@ -1543,7 +1645,7 @@
           </span>
           <span class="lbl">청화백자</span>
         </button>
-        <button class="quick-item" type="button" data-program="pg4">
+        <button class="quick-item" type="button" data-go="#experience">
           <span class="quick-disc">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.8" r="3.3"/><path d="M5.5 13.5c1 2.6 3.4 4.2 6.5 4.2s5.5-1.6 6.5-4.2"/><path d="M8.5 20.4h7"/></svg>
           </span>
@@ -1755,6 +1857,107 @@
     </div>
   </section>
 
+  <!-- ── 도자 체험 작품 갤러리 ───────────────────── -->
+  <section class="block" id="experience">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="exp-eyebrow">EXPERIENCE · 도자 체험 작품</p>
+          <h2 class="sec-title">수강생 · 체험 작품</h2>
+          <p class="sec-sub">초등학교·기관 출강과 교육원 체험 수업에서 완성된 작품입니다. 점토를 빚어 채색하고 교육원 가마에서 초벌·재벌 소성까지 마친 결과물이에요. 사진을 누르면 크게 볼 수 있습니다.</p>
+        </div>
+        <button class="sec-more" type="button" id="expMoreBtn">체험 수업 안내 <span class="arrow">&rarr;</span></button>
+      </div>
+
+      <div class="exp-grid" id="expGrid">
+        <button class="exp-item" type="button" data-exp="0" data-src="images/exp/exp_01.jpg" data-cap="머리에 손을 올린 검은 옷 인물 조형물을 올린 흰 접시" aria-label="머리에 손을 올린 검은 옷 인물 조형물을 올린 흰 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_01_t.jpg" srcset="images/exp/exp_01_t.jpg 640w, images/exp/exp_01.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="머리에 손을 올린 검은 옷 인물 조형물을 올린 흰 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="1" data-src="images/exp/exp_02.jpg" data-cap="리본을 단 고양이 캐릭터 얼굴 접시" aria-label="리본을 단 고양이 캐릭터 얼굴 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_02_t.jpg" srcset="images/exp/exp_02_t.jpg 640w, images/exp/exp_02.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="리본을 단 고양이 캐릭터 얼굴 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="2" data-src="images/exp/exp_03.jpg" data-cap="큰 눈과 미소를 그린 개구리 얼굴 접시" aria-label="큰 눈과 미소를 그린 개구리 얼굴 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_03_t.jpg" srcset="images/exp/exp_03_t.jpg 640w, images/exp/exp_03.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="큰 눈과 미소를 그린 개구리 얼굴 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="3" data-src="images/exp/exp_04.jpg" data-cap="붉은 바탕에 청화 꽃문양과 영문 레터링을 넣은 접시" aria-label="붉은 바탕에 청화 꽃문양과 영문 레터링을 넣은 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_04_t.jpg" srcset="images/exp/exp_04_t.jpg 640w, images/exp/exp_04.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="붉은 바탕에 청화 꽃문양과 영문 레터링을 넣은 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="4" data-src="images/exp/exp_05.jpg" data-cap="물방울 무늬 머그와 붉은 영문 레터링 접시" aria-label="물방울 무늬 머그와 붉은 영문 레터링 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_05_t.jpg" srcset="images/exp/exp_05_t.jpg 640w, images/exp/exp_05.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="물방울 무늬 머그와 붉은 영문 레터링 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="5" data-src="images/exp/exp_06.jpg" data-cap="노란 토끼 그림 머그와 숲속 고양이 그림 머그" aria-label="노란 토끼 그림 머그와 숲속 고양이 그림 머그 — 사진 크게 보기">
+          <img src="images/exp/exp_06_t.jpg" srcset="images/exp/exp_06_t.jpg 640w, images/exp/exp_06.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="노란 토끼 그림 머그와 숲속 고양이 그림 머그" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="6" data-src="images/exp/exp_07.jpg" data-cap="초록 잎사귀 접시와 스마일 얼굴 코스터 두 개" aria-label="초록 잎사귀 접시와 스마일 얼굴 코스터 두 개 — 사진 크게 보기">
+          <img src="images/exp/exp_07_t.jpg" srcset="images/exp/exp_07_t.jpg 640w, images/exp/exp_07.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="초록 잎사귀 접시와 스마일 얼굴 코스터 두 개" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="7" data-src="images/exp/exp_08.jpg" data-cap="동그란 귀와 점 눈을 그린 곰 얼굴 접시" aria-label="동그란 귀와 점 눈을 그린 곰 얼굴 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_08_t.jpg" srcset="images/exp/exp_08_t.jpg 640w, images/exp/exp_08.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="동그란 귀와 점 눈을 그린 곰 얼굴 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="8" data-src="images/exp/exp_09.jpg" data-cap="두 사람의 얼굴을 그린 머그 두 개" aria-label="두 사람의 얼굴을 그린 머그 두 개 — 사진 크게 보기">
+          <img src="images/exp/exp_09_t.jpg" srcset="images/exp/exp_09_t.jpg 640w, images/exp/exp_09.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="두 사람의 얼굴을 그린 머그 두 개" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="9" data-src="images/exp/exp_10.jpg" data-cap="검은 리본과 드레스를 한 캐릭터 접시" aria-label="검은 리본과 드레스를 한 캐릭터 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_10_t.jpg" srcset="images/exp/exp_10_t.jpg 640w, images/exp/exp_10.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="검은 리본과 드레스를 한 캐릭터 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="10" data-src="images/exp/exp_11.jpg" data-cap="들꽃을 그린 머그와 해바라기 접시" aria-label="들꽃을 그린 머그와 해바라기 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_11_t.jpg" srcset="images/exp/exp_11_t.jpg 640w, images/exp/exp_11.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="들꽃을 그린 머그와 해바라기 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="11" data-src="images/exp/exp_12.jpg" data-cap="개구리를 그린 머그와 연못을 그린 파란 테두리 접시" aria-label="개구리를 그린 머그와 연못을 그린 파란 테두리 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_12_t.jpg" srcset="images/exp/exp_12_t.jpg 640w, images/exp/exp_12.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="개구리를 그린 머그와 연못을 그린 파란 테두리 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="12" data-src="images/exp/exp_14.jpg" data-cap="물레 위에서 손으로 도자기를 빚는 체험 수업 장면" aria-label="물레 위에서 손으로 도자기를 빚는 체험 수업 장면 — 사진 크게 보기">
+          <img src="images/exp/exp_14_t.jpg" srcset="images/exp/exp_14_t.jpg 640w, images/exp/exp_14.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="물레 위에서 손으로 도자기를 빚는 체험 수업 장면" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="13" data-src="images/exp/exp_15.jpg" data-cap="노란 캐릭터 얼굴 접시" aria-label="노란 캐릭터 얼굴 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_15_t.jpg" srcset="images/exp/exp_15_t.jpg 640w, images/exp/exp_15.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="노란 캐릭터 얼굴 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="14" data-src="images/exp/exp_16.jpg" data-cap="분홍 스마일과 노란 캐릭터, 분홍 토끼 접시 세 개" aria-label="분홍 스마일과 노란 캐릭터, 분홍 토끼 접시 세 개 — 사진 크게 보기">
+          <img src="images/exp/exp_16_t.jpg" srcset="images/exp/exp_16_t.jpg 640w, images/exp/exp_16.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="분홍 스마일과 노란 캐릭터, 분홍 토끼 접시 세 개" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="15" data-src="images/exp/exp_17.jpg" data-cap="청화로 새와 매화를 그린 사각 접시 여러 장" aria-label="청화로 새와 매화를 그린 사각 접시 여러 장 — 사진 크게 보기">
+          <img src="images/exp/exp_17_t.jpg" srcset="images/exp/exp_17_t.jpg 640w, images/exp/exp_17.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="청화로 새와 매화를 그린 사각 접시 여러 장" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="16" data-src="images/exp/exp_18.jpg" data-cap="흰 사각 소품과 분홍 머리 캐릭터 접시" aria-label="흰 사각 소품과 분홍 머리 캐릭터 접시 — 사진 크게 보기">
+          <img src="images/exp/exp_18_t.jpg" srcset="images/exp/exp_18_t.jpg 640w, images/exp/exp_18.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="흰 사각 소품과 분홍 머리 캐릭터 접시" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="17" data-src="images/exp/exp_19.jpg" data-cap="남색 타원 트레이와 금색 구슬 테두리 장식" aria-label="남색 타원 트레이와 금색 구슬 테두리 장식 — 사진 크게 보기">
+          <img src="images/exp/exp_19_t.jpg" srcset="images/exp/exp_19_t.jpg 640w, images/exp/exp_19.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="남색 타원 트레이와 금색 구슬 테두리 장식" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <button class="exp-item" type="button" data-exp="18" data-src="images/exp/exp_20.jpg" data-cap="남색 타원 트레이 두 개와 원형 매트" aria-label="남색 타원 트레이 두 개와 원형 매트 — 사진 크게 보기">
+          <img src="images/exp/exp_20_t.jpg" srcset="images/exp/exp_20_t.jpg 640w, images/exp/exp_20.jpg 1200w" sizes="(max-width: 620px) 46vw, (max-width: 1024px) 31vw, 23vw" alt="남색 타원 트레이 두 개와 원형 매트" loading="lazy" decoding="async">
+          <span class="exp-zoom" aria-hidden="true">⤢</span>
+        </button>
+      </div>
+
+      <div class="exp-bar">
+        <p>19컷 · 사진을 누르면 크게 볼 수 있어요</p>
+        <div class="action-row">
+          <button class="btn btn-ghost" type="button" id="expBarBtn">체험 수업 안내</button>
+          <a class="btn btn-primary" href="tel:031-507-1080">출강 문의 031-507-1080</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── 시연 영상 ─────────────────────────────── -->
   <section class="block" id="videos">
     <div class="container">
@@ -1930,6 +2133,7 @@
           <li><a href="#programs">청화백자 정규반</a></li>
           <li><a href="#recruit">보존처리공 대비반</a></li>
           <li><a href="#programs">초등·기관 도자 체험</a></li>
+          <li><a href="#experience">도자 체험 작품 사진</a></li>
         </ul>
       </div>
       <div class="f-col">
@@ -2522,6 +2726,17 @@
       meta: p.cat + ' · ' + p.date,
       open: () => openPostModal(p)
     }));
+    items.push({
+      cat: '도자 체험',
+      title: '도자 체험 · 수강생 작품 사진',
+      extra: '도자기 체험 출강 핸드빌딩 채색 물레 머그 접시 사진 갤러리',
+      meta: 'EXPERIENCE · 도자 체험 작품',
+      open: () => {
+        closeModal();
+        const sec = document.getElementById('experience');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
     return items;
   }
 
@@ -2791,9 +3006,63 @@
   /* ── 모달 제어 ────────────────────────────── */
   const backdrop = document.getElementById('modalBackdrop');
   const modalContent = document.getElementById('modalContent');
-  function closeModal() { backdrop.classList.remove('open'); }
+  let expIdx = 0, expOn = false;
+  function closeModal() {
+    backdrop.classList.remove('open');
+    modalContent.classList.remove('exp-wide');
+    expOn = false;
+  }
   backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (!expOn) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); openExpModal(expIdx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); openExpModal(expIdx - 1); }
+  });
+
+  /* ── 도자 체험 작품 갤러리 ─────────────────── */
+  const expItems = Array.from(document.querySelectorAll('#expGrid .exp-item'));
+  function openExpModal(i) {
+    if (!expItems.length) return;
+    expOn = true;
+    expIdx = (i + expItems.length) % expItems.length;
+    const el = expItems[expIdx];
+    const cap = el.dataset.cap;
+    modalContent.classList.add('exp-wide');
+    modalContent.innerHTML = `
+      <button class="modal-close" type="button" aria-label="닫기">✕</button>
+      <img class="exp-modal-img" src="${el.dataset.src}" alt="${cap}">
+      <div class="exp-nav">
+        <button class="exp-arrow" type="button" data-step="-1" aria-label="이전 사진">← 이전</button>
+        <span class="exp-count">${expIdx + 1} / ${expItems.length}</span>
+        <button class="exp-arrow" type="button" data-step="1" aria-label="다음 사진">다음 →</button>
+      </div>
+      <p class="exp-cap">${cap}</p>
+      <div class="action-row" style="margin-top:20px;">
+        <a class="btn btn-primary" href="tel:031-507-1080">도자 체험·출강 문의 031-507-1080</a>
+        <button class="btn btn-ghost" type="button" data-exp-program>체험 수업 안내 보기</button>
+      </div>
+    `;
+    modalContent.querySelector('.modal-close').onclick = closeModal;
+    modalContent.querySelectorAll('.exp-arrow').forEach(b => {
+      b.onclick = () => openExpModal(expIdx + Number(b.dataset.step));
+    });
+    modalContent.querySelector('[data-exp-program]').onclick = () => {
+      closeModal();
+      openExpProgram();
+    };
+    backdrop.classList.add('open');
+  }
+  expItems.forEach((el, i) => { el.onclick = () => openExpModal(i); });
+
+  function openExpProgram() {
+    const pg = PROGRAMS.find(p => p.id === 'pg4');
+    if (pg) openProgramModal(pg);
+  }
+  const expMoreBtn = document.getElementById('expMoreBtn');
+  const expBarBtn = document.getElementById('expBarBtn');
+  if (expMoreBtn) expMoreBtn.onclick = openExpProgram;
+  if (expBarBtn) expBarBtn.onclick = openExpProgram;
 
   function openProgramModal(pg) {
     modalContent.innerHTML = `
@@ -2805,10 +3074,13 @@
       <div class="action-row" style="margin-top:20px;">
         ${pg.isThesis ? `<button class="btn btn-primary" type="button" onclick="openThesisModal()">석사학위논문 보기</button>` : ''}
         <a class="btn ${pg.isThesis ? 'btn-ghost' : 'btn-primary'}" href="https://www.instagram.com/pyodoye/" target="_blank" rel="noopener">인스타 @pyodoye 문의</a>
+        ${pg.id === 'pg4' ? `<a class="btn btn-ghost" href="#experience" data-close-modal>체험 작품 사진 보기</a>` : ''}
         <a class="btn btn-ghost" href="prompt:한국도자공예교육원 '${pg.title}' 수강·출강 문의 메일 초안 써 줘">이 과정 메일 문의</a>
       </div>
     `;
     modalContent.querySelector('.modal-close').onclick = closeModal;
+    const expLink = modalContent.querySelector('[data-close-modal]');
+    if (expLink) expLink.addEventListener('click', closeModal);
     backdrop.classList.add('open');
   }
 
