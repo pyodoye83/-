@@ -146,6 +146,186 @@
     </div>
   </div>
 
+<style>
+  /* ---- 이름 풀이 · 도시 이야기 ---- */
+  .gloss { padding: 52px 0 8px; }
+  .gloss h2, .city h2, .firsts h2, .stories h2 {
+    margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); color: var(--navy);
+    font-family: "Noto Serif KR", "Batang", serif; letter-spacing: -.01em;
+  }
+  .gloss .lead, .city .lead, .firsts .lead, .stories .lead {
+    color: var(--muted); font-size: 14px; margin: 0 0 22px;
+  }
+
+  .ha {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px;
+  }
+  @media (max-width: 620px) { .ha { grid-template-columns: 1fr; } }
+  .ha .box {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+    padding: 20px 22px;
+  }
+  .ha .glyph {
+    font-size: 54px; line-height: 1.1; color: var(--navy);
+    font-family: "Ma Shan Zheng", "Noto Serif KR", serif;
+  }
+  .ha .read { font-size: 13px; letter-spacing: .12em; color: var(--gold); font-weight: 700; margin: 6px 0 8px; }
+  .ha .mean { font-size: 15px; color: #3A3833; }
+  .ha .mean b { color: var(--navy); }
+
+  .verdict {
+    border-left: 3px solid var(--gold); padding: 4px 0 4px 18px; margin: 0 0 12px;
+    font-size: 16px; color: #2C2A26;
+  }
+  .verdict strong { color: var(--navy); }
+  .foot-note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+  .city { padding: 52px 0 8px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .nums .n { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; background: #fff; }
+  .nums .n .v { font-size: 30px; font-weight: 700; color: var(--navy); font-family: "Noto Serif KR", serif; }
+  .nums .n .k { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .city p { font-size: 15px; color: #45433E; margin: 0 0 14px; }
+
+  .firsts { padding: 52px 0 8px; }
+  .tl { border-left: none; margin: 0; padding: 0; list-style: none; }
+  .tl li {
+    display: grid; grid-template-columns: 108px 1fr; gap: 16px;
+    border-top: 1px solid var(--line); padding: 16px 0;
+  }
+  .tl li:last-child { border-bottom: 1px solid var(--line); }
+  .tl .when { font-weight: 700; color: var(--gold); font-size: 14px; letter-spacing: .02em; }
+  .tl .what { font-size: 15px; color: #3A3833; }
+  .tl .what b { color: var(--navy); }
+  @media (max-width: 560px) {
+    .tl li { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  .stories { padding: 52px 0 8px; }
+  .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .story {
+    border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 20px; background: var(--paper);
+  }
+  .story h3 { margin: 0 0 8px; font-size: 16px; color: var(--navy); font-family: "Noto Serif KR", serif; }
+  .story p { margin: 0; font-size: 14px; color: #4A4843; line-height: 1.75; }
+  .story .tip { display: block; margin-top: 10px; font-size: 12px; color: var(--gold); font-weight: 700; }
+</style>
+
+<section class="gloss">
+  <div class="wrap">
+    <h2>景德라는 두 글자</h2>
+    <p class="lead">景德 JINGDE — 이름에 담긴 뜻부터.</p>
+
+    <div class="ha">
+      <div class="box">
+        <div class="glyph">景</div>
+        <div class="read">경 · JING</div>
+        <div class="mean">볕, 햇빛. <b>밝다</b>, 환하다, 또 경치라는 뜻까지 있습니다.</div>
+      </div>
+      <div class="box">
+        <div class="glyph">德</div>
+        <div class="read">덕 · DE</div>
+        <div class="mean"><b>덕</b>. 사람이 마땅히 지켜야 할 바른 됨됨이를 말합니다.</div>
+      </div>
+    </div>
+
+    <p class="verdict">두 글자를 그대로 놓으면 <strong>‘밝은 덕’, 빛나는 덕</strong>입니다.</p>
+    <p class="verdict">그리고 이 두 글자는 원래 <strong>연호</strong>였습니다. 1004년, 북송 진종(眞宗)이 연호를 景德로 정했고, 그 이듬해까지 4년 남짓 쓰였습니다.</p>
+    <p class="foot-note">황제의 연호가 그대로 고을 이름이 된 드문 예로 꼽힙니다.</p>
+  </div>
+</section>
+
+<section class="city">
+  <div class="wrap">
+    <h2>景德鎭, 어떤 도시인가</h2>
+    <p class="lead">景德鎭 — 景德에 ‘고을 진(鎭)’을 붙인 이름입니다.</p>
+
+    <div class="nums">
+      <div class="n"><div class="v">2,000년</div><div class="k">도기 만든 역사</div></div>
+      <div class="n"><div class="v">1,000년</div><div class="k">景德라는 이름 (1004~)</div></div>
+      <div class="n"><div class="v">600년</div><div class="k">황실 가마, 어요(御窯)</div></div>
+      <div class="n"><div class="v">130여 곳</div><div class="k">송·원 청백자 가마터</div></div>
+    </div>
+
+    <p>장시성 동북부, 창장(昌江)이라는 강을 끼고 있습니다. 이 강이 위에서 흙을 실어 오고, 아래로 그릇을 실어 날랐습니다. 그래서 경덕진은 <strong>성벽이 없는 도시</strong>였습니다. 중국의 도시들이 성을 쌓을 때, 이 마을은 성 대신 배를 띄웠습니다. 길 이름도 가마 이름에서 왔습니다 — 용항농(龍缸弄), 유가토농(劉家土弄)처럼요.</p>
+    <p>도자기가 도시의 전부였기에, 중국에서 가장 이른 산업도시라 불리기도 합니다. 프랑스 선교사 앙트레콜이 1712년에 본 풍경은 이랬습니다. “밤이 되면 불꽃에 둘러싸인 거대한 성 같다.”</p>
+  </div>
+</section>
+
+<section class="firsts">
+  <div class="wrap">
+    <h2>‘처음’이 된 순간들</h2>
+    <p class="lead">景德鎭이 도자의 역사에서 처음 세운 것들.</p>
+
+    <ul class="tl">
+      <li>
+        <div class="when">한(漢)</div>
+        <div class="what">“<b>新平冶陶, 始於漢世</b>” — 신평(景德鎭의 옛 이름)에서 도기를 굽기 시작했습니다. 지금의 경덕진 지역에서 확인되는 가장 이른 가마터는 당나라 <b>러핑 난야오(樂平南窯)</b>로, 길이 78.8m의 용요(龍窯)가 남아 있습니다.</div>
+      </li>
+      <li>
+        <div class="when">당(唐)</div>
+        <div class="what">도예가 <b>도옥(陶玉)</b>이 그릇을 짊어 장안까지 가서 팔았습니다. 사람들이 <b>‘가짜 옥(假玉器)’</b>이라 불렀고, 그것이 궁에 들어가 황실의 눈에 들었습니다. ‘창난진의 그릇’이 천하에 이름을 얻은 시작입니다.</div>
+      </li>
+      <li>
+        <div class="when">오대(五代)</div>
+        <div class="what"><b>호전요(湖田窯)</b>가 <b>남방에서 가장 이른 성숙한 백자</b>를 구워 냈습니다. 그때까지 중국 자기는 ‘남쪽은 청자, 북쪽은 백자(南靑北白)’였는데, 이 백자가 그 구도를 깼습니다.</div>
+      </li>
+      <li>
+        <div class="when">송(宋)</div>
+        <div class="what"><b>청백자(靑白瓷)</b>, 곧 <b>영청(影靑)</b>이 나왔습니다. “<b>白如玉, 明如鏡, 薄如紙, 聲如磬</b>” — 옥처럼 희고, 거울처럼 맑고, 종이처럼 얇고, 경쇠처럼 울린다는 말이 여기서 나왔습니다. 사람들은 이를 <b>‘요옥(饒玉)’</b>이라 불렀습니다.</div>
+      </li>
+      <li>
+        <div class="when">1004년</div>
+        <div class="what">북송 진종이 자기 연호 <b>景德</b>를 이 고을에 내렸습니다. 창난진이 景德鎭이 된 해입니다. 진종은 이곳에 황실 그릇을 맡기고, 그릇 밑에 <b>‘景德年製’</b>를 새기게 했습니다.</div>
+      </li>
+      <li>
+        <div class="when">원(元) 1278</div>
+        <div class="what">조정이 <b>부량자국(浮梁瓷局)</b>을 세웠습니다. 중국에서 자기를 맡아 다스린 첫 관청이었습니다. 그리고 <b>‘이원배합(二元配方)’</b> — 돌흙(瓷石)에 고령토를 섞는 배합 — 을 쓰면서 1,300°C가 넘는 <b>경질자기</b>가 나왔습니다. 이 무렵 <b>청화백자</b>가 완성됩니다.</div>
+      </li>
+      <li>
+        <div class="when">명(明) 1369</div>
+        <div class="what">주산(珠山)에 <b>어기창(御器廠)</b>을 두었습니다. 황실 그릇만 굽는 가마였고, 다른 곳에서는 관요 그릇을 굽지 못하게 했습니다. 600여 년 이어진 중국 유일의 황실 가마입니다.</div>
+      </li>
+      <li>
+        <div class="when">명·청(明·淸)</div>
+        <div class="what"><b>사대명자(四大名瓷)</b>가 갖추어집니다 — <b>청화(靑花)</b>, <b>영롱(玲瓏)</b>, <b>분채(粉彩)</b>, <b>안색유(顏色釉)</b>. 청화는 명대에 주류가 되고, 강희 연간에 정점에 이릅니다.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="stories">
+  <div class="wrap">
+    <h2>이야깃거리</h2>
+    <p class="lead">景德라는 이름 곁에 붙어 다니는 몇 가지.</p>
+
+    <div class="story-grid">
+      <div class="story">
+        <h3>고령(高嶺)이라는 이름</h3>
+        <p>景德鎭 동쪽 45km, 고령촌이라는 마을이 있습니다. 여기서 나는 흰 흙을 고령토라 부르는데, 1869년 독일 지질학자 리히트호펜이 이 마을 이름을 그대로 따서 <b>Kaolin</b>이라 적었습니다. 세계 도자 흙의 표준 이름이 중국 마을 하나에서 온 것입니다. 지명이 세계 보통 광물 명칭이 된 거의 유일한 예로 꼽힙니다.</p>
+        <span class="tip">전설 — 고씨 부부가 눈 속에 쓰러진 노인을 업어 들인 뒤, 산에서 81호미를 파 ‘흰 찹쌀가루 같은 흙’을 얻었다고 합니다.</span>
+      </div>
+      <div class="story">
+        <h3>1712년의 편지 한 통</h3>
+        <p>프랑스 선교사 앙트레콜(殷弘緖)이 景德鎭에서 본 것을 편지에 적어 유럽으로 보냈습니다. 그 안에 고령토를 섞는 법이 들어 있었습니다. 유럽은 그 편지를 받아 들고 50년 뒤에야 景德鎭 비슷한 경질자기를 구워 냈고, 프랑스 세브르 왕실 도자기가 그렇게 시작됐습니다.</p>
+        <span class="tip">이 편지는 지금도 유럽 도자사의 출발점으로 읽힙니다.</span>
+      </div>
+      <div class="story">
+        <h3>匠從八方來, 器成天下走</h3>
+        <p>“장인은 팔방에서 모여들고, 그릇은 천하로 나간다.” 경덕진을 한 줄로 줄인 말입니다. 송이 남으로 옮겨 갈 때 명가마의 장인들이 이곳으로 몰렸고, 그 기술이 한곳에 쌓여汝·官·哥·定·鈞 오대명요를 넘어섰습니다. 한 도시가 천하의 기술을 모은 셈입니다.</p>
+        <span class="tip">17세기 유럽에서 이 그릇은 ‘하얀 금’이라 불리며 값이 금을 넘었습니다.</span>
+      </div>
+      <div class="story">
+        <h3>달걀 모양 가마, 진요(鎮窯)</h3>
+        <p>景德鎭에는 다른 데 없는 가마가 있습니다. 반쪽 달걀을 엎어 놓은 모양의 <b>진요(鎮窯)</b>입니다. 용요의 기세, 호로요의 정밀한 불 조절, 만두요의 고른 온도를 한 몸에 모았습니다. 청화 같은 고온 자기를 1,320°C까지 정확히 올려 굽기 위한, 이 도시만의 발명이었습니다.</p>
+        <span class="tip">경덕진의 가마는 용요 → 호로요 → 진요로 이어졌습니다.</span>
+      </div>
+    </div>
+
+    <p class="foot-note">참고 — 세계에서 가장 이른 토기는 景德鎭이 아니라 장시성 완녠현 선인동(仙人洞)에서 나왔습니다(약 2만 년 전). 景德鎭이 처음 세운 것은 토기가 아니라 ‘자기’입니다.</p>
+  </div>
+</section>
+
   <div class="wrap" id="cats"></div>
 
   <div class="wrap">
