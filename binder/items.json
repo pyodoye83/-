@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-23",
+  "categories": [
+    {
+      "id": "brush",
+      "name": "붓",
+      "desc": "청화 선묘와 분수용 붓",
+      "items": []
+    },
+    {
+      "id": "pigment",
+      "name": "안료",
+      "desc": "청화 코발트 안료",
+      "items": []
+    },
+    {
+      "id": "tool",
+      "name": "도구",
+      "desc": "분수·채색에 쓰는 작은 도구",
+      "items": []
+    }
+  ]
+}
